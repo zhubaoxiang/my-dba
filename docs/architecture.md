@@ -74,7 +74,7 @@ src/                          # 后端代码根目录
 │
 ├── config/                   # Django 项目配置包
 │   ├── urls.py               # 根 URL 路由（注册所有 ViewSet，含 SYS_NAME）
-│   ├── conf.ini              # 外部配置（数据库、数据源密钥等）
+│   ├── conf.ini              # 本地配置（不入库；模板 conf.ini.example）
 │   └── wsgi.py / asgi.py
 │
 ├── settings/                 # 多环境配置

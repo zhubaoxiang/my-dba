@@ -36,7 +36,8 @@ RUN apt-get -o Acquire::Check-Valid-Until=false update \
 
 # ── 代码与资源层 ──
 # 置于依赖层之后：日常改代码只重建这一层，依赖不重装。
-# 构建上下文由 .dockerignore 排除 venv / node_modules / .git 等（约 220M）。
+# 构建上下文由 .dockerignore 排除 venv / node_modules / .git 等（约 220M）；
+# conf.ini 含运行时凭据，同样被排除，由 compose 只读挂载。
 COPY . /home
 
 EXPOSE 8080

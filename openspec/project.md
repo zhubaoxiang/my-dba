@@ -125,7 +125,7 @@
 
 已知问题，供后续处理，不属于当前任何 change 的范围：
 
-- `src/config/conf.ini` **已被 git 跟踪且含真实数据库地址与口令**，违反 [security.md](../.ai-harness/rules/security.md) 的凭据管理要求。应改为提交 `conf.ini.example`、将 `conf.ini` 加入 `.gitignore`，并轮换已泄露的口令
+- `src/config/conf.ini` 已移出版本库与镜像（模板为 `conf.ini.example`）；历史提交中的数据库口令、数据源加密密钥与 `jwt_secret` 仍需轮换。数据源加密密钥轮换前需先重新加密库内密文
 - `settings/settings.py` 中 `SECRET_KEY` 硬编码（security.md 已标注为已知问题）；`JWT_SECRET` 从 `[auth] jwt_secret` 读取，部署时必须设置为随机值，留空时登录会明确报配置缺失
 - `manage.py check` 的输出**不稳定**：由于模型靠导入副作用注册（见上文），Django 的 `apps.get_models()` 结果可能缓存于模型被导入之前，导致同样的代码有时报 `no issues`、有时报 `models.W042`。判定 CI 是否通过时不要依赖该命令的输出条数
 - `package.py` 历史版本的注释中含一段 GitLab OAuth2 令牌明文，已进入 git 历史。虽为注释，仍应视为凭据泄露并轮换

@@ -90,7 +90,7 @@ uv pip install -r requirements-dev.txt
 #    新建库：psql "<连接串>" -f sql/pg_struct.sql
 #    已有库：psql "<连接串>" -f sql/patch.sql
 
-# 3. 配置数据库连接：src/config/conf.ini 的 [db_<ENV_TYPE>] 段
+# 3. 配置数据库连接：复制 src/config/conf.ini.example 为 conf.ini，再填 [db_<ENV_TYPE>] 段
 
 # 4. 启动（ENV_TYPE 默认 local）
 cd src && ../venv/Scripts/python.exe manage.py runserver    # Windows

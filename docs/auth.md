@@ -74,7 +74,7 @@ LDAP 只做 UPN bind，不读取组属性；v1 不做 LDAP 组到角色的映射
 | `ldap_use_ssl` | LDAPS（636 端口）设为 `true`；普通 389 设为 `false`（默认） |
 | `show_trial_account` | 登录页展示试用账号（`admin` / `admin123456`）；默认 `false`，仅演示/试用环境开启 |
 
-> `show_trial_account` 开启后，未登录用户可通过 `GET /v1/auth/login-config` 拿到这组账号密码，**生产环境不要开启**。
+> `show_trial_account` 开启后，未登录用户可通过 `GET /v1/auth/login-config` 拿到这组账号密码。`ENV_TYPE=prod` 时该开关被强制忽略，接口只返回 `false`。
 
 登录框支持三种账号写法：短账号（`alice`）、完整 UPN（`alice@corp.example.com`）、域前缀（`CORP\alice`）。短账号会自动拼成 `alice@<ldap_domain>`；完整 UPN 不会重复拼后缀。
 

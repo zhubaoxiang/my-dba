@@ -15,7 +15,7 @@ from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model
 
 from utils.authentication import AuthedUser, JwtOperate
-from utils.configure import CONF_ATTR
+from utils.configure import CONF_ATTR, Configure
 from utils.logger import get_logger
 
 LOGGER = get_logger("accounts.log")
@@ -25,12 +25,19 @@ TRIAL_PASSWORD = "admin123456"
 _TRUE_VALUES = ("1", "true", "yes", "on")
 
 
+def _trial_enabled() -> bool:
+    """
+    试用账号仅演示/试用环境可用；生产环境强制关闭，避免公开管理员凭据
+    """
+    enabled = str(CONF_ATTR.get("auth_show_trial_account") or "").strip().lower() in _TRUE_VALUES
+    return enabled and Configure().env_type != "prod"
+
+
 def login_page_config() -> dict:
     """
     登录页展示配置；试用账号仅在显式开启时返回，默认关闭
     """
-    enabled = str(CONF_ATTR.get("auth_show_trial_account") or "").strip().lower() in _TRUE_VALUES
-    if not enabled:
+    if not _trial_enabled():
         return {"show_trial_account": False}
     return {
         "show_trial_account": True,

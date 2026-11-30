@@ -297,6 +297,14 @@ class LoginPageConfigTests(SimpleTestCase):
         self.assertEqual(config["trial_username"], "admin")
         self.assertEqual(config["trial_password"], "admin123456")
 
+    def test_prod_never_returns_trial_account(self):
+        with mock.patch.object(services, "CONF_ATTR", {"auth_show_trial_account": "true"}), mock.patch.object(
+            services, "Configure"
+        ) as configure_cls:
+            configure_cls.return_value.env_type = "prod"
+            config = services.login_page_config()
+        self.assertEqual(config, {"show_trial_account": False})
+
 
 class AuthApiTests(SimpleTestCase):
     def setUp(self):

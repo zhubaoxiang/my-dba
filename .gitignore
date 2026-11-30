@@ -16,3 +16,6 @@ logs
 
 # 环境变量（.env.example 是模板，保留入库）
 .env
+
+# 运行时配置：含数据库口令、JWT 与数据源加密密钥；模板见 src/config/conf.ini.example
+src/config/conf.ini

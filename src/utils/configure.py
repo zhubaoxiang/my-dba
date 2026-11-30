@@ -47,7 +47,9 @@ class Configure:
         config_path = Path(__file__).parent.parent / "config" / "conf.ini"
 
         if not config_path.exists():
-            raise FileNotFoundError(f"配置文件不存在: {config_path}")
+            raise FileNotFoundError(
+                f"配置文件不存在: {config_path}；请从同目录的 conf.ini.example 复制并填写"
+            )
 
         self.conf.read(config_path, encoding="utf-8-sig")
         self.env_type = os.environ.get("ENV_TYPE", "local")

@@ -41,7 +41,8 @@ services:
     environment:
       # 生产默认 prod；镜像里也写死了 prod，这里保留覆盖入口
       ENV_TYPE: ${ENV_TYPE:-prod}
-    # 生产配置放在宿主机，改 DB/JWT/LDAP 不需要重建镜像
+    # 生产配置放在宿主机，改 DB/JWT/LDAP 不需要重建镜像。
+    # conf.ini 不入库，首次部署从 src/config/conf.ini.example 复制后填写
     volumes:
       - ./src/config/conf.ini:/home/src/config/conf.ini:ro
     depends_on:

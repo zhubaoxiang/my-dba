@@ -30,7 +30,13 @@
 
 ### 1. `conf.ini` 的生产段
 
-在 `src/config/conf.ini` 填写生产库：
+`conf.ini` 不入库，先从模板复制一份：
+
+```bash
+cp src/config/conf.ini.example src/config/conf.ini
+```
+
+再填写生产库：
 
 ```ini
 [db_prod]
@@ -60,9 +66,9 @@ ldap_use_ssl = false
 python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-> `conf.ini` 已通过 compose 只读挂载到 `web` 容器：`./src/config/conf.ini:/home/src/config/conf.ini:ro`。
+> `conf.ini` 不入库、不进镜像，已通过 compose 只读挂载到 `web` 容器：`./src/config/conf.ini:/home/src/config/conf.ini:ro`。
 > 改完执行 `docker compose restart web` 即可，不需要重建镜像。
-> **生产库口令、LDAP 地址与 JWT 密钥不要提交到 git；提交前确认工作区只包含占位值。**
+> **不要把真实 `conf.ini` 提交进仓库；入库的模板 `conf.ini.example` 只放占位值。**
 
 ### 2. 环境变量
 
@@ -286,10 +292,10 @@ docker inspect <现有容器>
 
 ### 安全项
 
-- `conf.ini` 仍被 git 跟踪；生产口令、LDAP 地址、`jwt_secret` 不应进入仓库
-- `settings/settings.py` 的 `SECRET_KEY` 仍是硬编码
+- `conf.ini` 已移出版本库与镜像（模板见 `conf.ini.example`）；但历史提交中的数据库口令、数据源加密密钥与 `jwt_secret` 仍需轮换
+- `settings/settings.py` 的 `SECRET_KEY` 仍是硬编码（待迁移到 `conf.ini`）
 - `ALLOWED_HOSTS=["*"]`、`CORS_ORIGIN_ALLOW_ALL=True`，生产建议收窄
-- `jwt_secret` 一旦进入 git 历史，共享仓库场景应轮换
+- `ENV_TYPE=prod` 时试用账号开关被强制忽略，不会返回凭据
 
 ---
 
