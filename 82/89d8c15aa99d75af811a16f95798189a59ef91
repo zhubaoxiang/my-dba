@@ -1,0 +1,52 @@
+README.md
+  s_ccd6bdd251061e::t_1f218b15fc2d18 93
+docs/auth.md
+  s_ccd6bdd251061e::t_5e229815076d81 77
+src/config/conf.ini.example
+  s_ccd6bdd251061e::t_8ce0586dc2a92e 2-6,9,11,16,18,23,25,30-33,37-39,41,47,49,68,75,77,84-85
+src/apps/accounts/services.py
+  s_ccd6bdd251061e::t_632bcf591a32bf 28-35,40
+  s_ccd6bdd251061e::t_957f787f1c5303 18
+openspec/project.md
+  s_ccd6bdd251061e::t_8c563220f5a603 128
+.dockerignore
+  s_ccd6bdd251061e::t_d7fb1534edbc4d 34,36
+docs/development.md
+  s_ccd6bdd251061e::t_e024ebfcfcebac 248
+src/utils/configure.py
+  s_ccd6bdd251061e::t_31e3863e9662b5 50-52
+docs/deployment.md
+  s_ccd6bdd251061e::t_cbc9b435bdd84d 69,71
+  s_ccd6bdd251061e::t_87d1c8ca82b90a 33-39
+  s_ccd6bdd251061e::t_2d5debd006ed04 295-296,298
+.gitignore
+  s_ccd6bdd251061e::t_58196664854642 19-21
+src/apps/accounts/tests.py
+  s_ccd6bdd251061e::t_68f0ea255fa530 300-307
+docs/knowledge-qa.md
+  s_ccd6bdd251061e::t_746c768b25b7b1 226
+src/sql/init_user_db.sh
+  s_ccd6bdd251061e::t_eac3d3b754a904 4-13
+Dockerfile
+  s_ccd6bdd251061e::t_0ef816ecbdb956 39-40
+docker-compose.yml
+  s_ccd6bdd251061e::t_221855e498cbf7 44-45
+docs/architecture.md
+  s_ccd6bdd251061e::t_b3538f30e6a0c8 77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8289d8c15aa99d75af811a16f95798189a59ef91",
+  "prompts": {},
+  "sessions": {
+    "s_ccd6bdd251061e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "590c36e7-1304-463b-bf42-a2e1aca1778b",
+        "model": "deepseek-flash"
+      },
+      "human_author": "zhubaoxiang <31495734+zhubaoxiang@users.noreply.github.com>"
+    }
+  }
+}
